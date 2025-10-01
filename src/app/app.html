@@ -1,0 +1,29 @@
+<ion-app>
+  <ion-header class="app-header">
+    <ion-toolbar>
+      <ion-title><strong>Webflicks</strong></ion-title>
+      <ion-buttons slot="end" class="header-links">
+        <ion-button fill="clear" routerLink="/">Home</ion-button>
+        <ion-button fill="clear" routerLink="/watchlist">Watchlist</ion-button>
+        <ion-button fill="clear" routerLink="/manage-movies">Manage Movies</ion-button>
+        <ion-button fill="clear" class="icon-btn" (click)="toggleSearch()">🔎︎</ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+
+    @if (showSearch()) {
+      <div class="search-bar">
+        <ion-searchbar
+          placeholder="Search Webflicks..."
+          [ngModel]="query()"
+          (ngModelChange)="onQueryChange($event)"
+          debounce="0">
+        </ion-searchbar>
+        <button class="close-btn" (click)="dispatchClear()">✖</button>
+      </div>
+    }
+  </ion-header>
+
+<ion-content scrollY="true" class="ion-padding page-content">
+  <ion-router-outlet></ion-router-outlet>
+ </ion-content>
+</ion-app>

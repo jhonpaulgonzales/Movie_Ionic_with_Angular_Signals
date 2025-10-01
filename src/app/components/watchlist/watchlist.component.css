@@ -1,0 +1,20 @@
+.watchlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+}
+.watchlist-item {
+  background: #222;
+  border-radius: 6px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.watchlist-item:hover { transform: scale(1.05); }
+.watchlist-item img { width: 100%; height: 220px; object-fit: cover; }
+.watchlist-item h4 { margin: 8px 0; }
+.watchlist-item .button {
+  background: #e50914; border: none; padding: 6px 12px; color: #fff;
+  margin-bottom: 10px; border-radius: 4px; cursor: pointer; transition: background 0.2s;
+}
+.watchlist-item .button:hover { background: #f40612; }

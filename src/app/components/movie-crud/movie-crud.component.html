@@ -1,0 +1,15 @@
+<ion-content scrollY="true" class="ion-padding page-content">
+  <h2>Add Your Own Movie</h2>
+
+  <div class="form">
+    <input placeholder="Title" [ngModel]="newMovie().title" (ngModelChange)="updateNew('title', $event)" />
+    <textarea placeholder="Description" [ngModel]="newMovie().description" (ngModelChange)="updateNew('description', $event)"></textarea>
+    <input placeholder="Genre" [ngModel]="newMovie().genre" (ngModelChange)="updateNew('genre', $event)" />
+    <input type="number" placeholder="Year" [ngModel]="newMovie().year" (ngModelChange)="updateNew('year', $event)" />
+    
+    <input type="file" (change)="onFileChange($event)" />
+    <img *ngIf="newMovie().posterUrl" [src]="newMovie().posterUrl" width="120" />
+
+    <button class="button" (click)="addMovie()">Add Movie</button>
+  </div>
+</ion-content>

@@ -1,0 +1,90 @@
+/* Ionic core + base styles */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional helpers */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* ---- Global sizing system ---- */
+:root {
+  /* Spacing & radius */
+  --s-0: 0;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+
+  /* Buttons – consistent 44px tap target */
+  --btn-min-w: 44px;
+  --btn-min-h: 44px;
+  --btn-pad-x: 14px;
+  --btn-radius: var(--radius-md);
+
+  /* Cards */
+  --card-radius: var(--radius-md);
+
+  /* Grid gutters */
+  --grid-pad: 8px;
+}
+
+/* Grid gutters app-wide */
+ion-grid {
+  --ion-grid-padding: var(--grid-pad);
+  --ion-grid-column-padding: var(--grid-pad);
+}
+
+/* Universal button sizing */
+ion-button, .btn-std {
+  --border-radius: var(--btn-radius);
+  --padding-start: var(--btn-pad-x);
+  --padding-end: var(--btn-pad-x);
+  --min-height: var(--btn-min-h);
+  min-height: var(--btn-min-h);
+  font-weight: 600;
+}
+
+/* Square page-number buttons (perfect circles on mobile if you want) */
+.btn-page {
+  --min-height: var(--btn-min-h);
+  min-height: var(--btn-min-h);
+  min-width: var(--btn-min-w);
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+/* Compact outline contrast for secondary actions */
+ion-button[fill="outline"] {
+  --border-width: 1px;
+  --border-color: rgba(255,255,255,.24);
+}
+
+/* Cards – consistent shape/height behavior */
+ion-card {
+  border-radius: var(--card-radius);
+}
+
+/* Images keep exact poster ratio everywhere */
+.poster-2x3 {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  width: 100%;
+  display: block;
+}
+
+/* Typography rhythm */
+h2,h3,h4,ion-card-title { letter-spacing: .2px; }
+
+/* Tighter HR spacing */
+hr { margin: var(--s-4) 0 var(--s-5); }

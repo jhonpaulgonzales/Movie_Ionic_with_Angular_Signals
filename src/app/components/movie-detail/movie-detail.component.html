@@ -1,0 +1,14 @@
+<ion-content scrollY="true" class="ion-padding page-content">
+  @if (movie()) {
+    <div class="detail-container">
+      <img [src]="movie()!.posterUrl" alt="{{ movie()!.title }}" />
+      <div class="detail-info">
+        <h2>{{ movie()!.title }} ({{ movie()!.year }})</h2>
+        <p>{{ movie()!.description }}</p>
+        <p><strong>Genre:</strong> {{ movie()!.genre }}</p>
+        <p><strong>Rating:</strong> {{ movie()!.rating || 'N/A' }}</p>
+        <button class="button" (click)="addToWatchlist()">+ Add to Watchlist</button>
+      </div>
+    </div>
+  }
+</ion-content>

@@ -1,0 +1,25 @@
+<ion-content scrollY="true" class="ion-padding page-content">
+  <div class="movies-grid">
+    @for (m of movies(); track m.id) {
+      <div class="movie-card">
+        <a [routerLink]="['/movie', m.id]">
+          <img [src]="m.posterUrl" alt="{{ m.title }}" />
+          <div class="movie-info">
+            <h3>{{ m.title }}</h3>
+            <p>{{ m.year }} • ⭐ {{ m.rating }}</p>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+
+  <div class="pagination">
+    <button class="button" (click)="changePage(currentPage() - 1)" [disabled]="currentPage() === 1">Prev</button>
+
+    @for (p of visiblePages(); track p) {
+      <button class="page-btn" [class.active]="currentPage() === p" (click)="changePage(p)">{{ p }}</button>
+    }
+
+    <button class="button" (click)="changePage(currentPage() + 1)" [disabled]="currentPage() === totalPages">Next</button>
+  </div>
+</ion-content>

@@ -1,0 +1,7 @@
+{
+  "name": "Signals",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

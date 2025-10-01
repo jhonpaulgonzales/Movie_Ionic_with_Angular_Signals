@@ -1,0 +1,64 @@
+<ion-content scrollY="true" class="ion-padding page-content">
+  <h2>Manage Your Movies</h2>
+
+  <button class="button" (click)="toggleAddForm()">
+    {{ showAddForm() ? 'Cancel' : '➕ Add Movie' }}
+  </button>
+
+  @if (showAddForm()) {
+    <div class="form add-movie-form">
+      <h3>Add Movie</h3>
+      <input placeholder="Title" [ngModel]="newMovie().title" (ngModelChange)="updateNew('title', $event)" />
+      <textarea placeholder="Description" [ngModel]="newMovie().description" (ngModelChange)="updateNew('description', $event)"></textarea>
+      <input placeholder="Genre" [ngModel]="newMovie().genre" (ngModelChange)="updateNew('genre', $event)" />
+      <input type="number" placeholder="Year" [ngModel]="newMovie().year" (ngModelChange)="updateNew('year', $event)" />
+      <input type="file" (change)="onFileChange($event, 'new')" />
+
+      @if (newMovie().posterUrl) {
+        <img [src]="newMovie().posterUrl" width="120" />
+      }
+
+      <div class="form-actions">
+        <button class="button" (click)="addMovie()">Save</button>
+        <button class="button cancel" (click)="toggleAddForm()">Cancel</button>
+      </div>
+    </div>
+  }
+
+  <hr />
+
+  <div class="movies-grid">
+    @for (m of customMovies(); track m.id) {
+      <div class="movie-card">
+        <img [src]="m.posterUrl" alt="{{ m.title }}" />
+        <div class="movie-info">
+          <h4>{{ m.title }}</h4>
+          <p>{{ m.year }} • {{ m.genre }}</p>
+          <div class="actions">
+            <button class="button" (click)="editMovie(m)">Edit</button>
+            <button class="button cancel" (click)="deleteMovie(m.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+    }
+  
+
+  @if (editingMovie()) {
+    <div class="form edit-movie-form">
+      <h3>Edit Movie</h3>
+      <input placeholder="Title" [ngModel]="editingMovie()!.title" (ngModelChange)="updateEdit('title', $event)" />
+      <textarea placeholder="Description" [ngModel]="editingMovie()!.description" (ngModelChange)="updateEdit('description', $event)"></textarea>
+      <input placeholder="Genre" [ngModel]="editingMovie()!.genre" (ngModelChange)="updateEdit('genre', $event)" />
+      <input type="number" placeholder="Year" [ngModel]="editingMovie()!.year" (ngModelChange)="updateEdit('year', $event)" />
+      <input type="file" (change)="onFileChange($event, 'edit')" />
+
+      @if (editingMovie()!.posterUrl) {
+        <img [src]="editingMovie()!.posterUrl" width="120" />
+      }
+
+      <div class="form-actions">
+        <button class="button" (click)="updateMovie()">Save</button>
+        <button class="button cancel" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </div>
+  }

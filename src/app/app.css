@@ -1,0 +1,52 @@
+/* Header */
+.app-header { background: #141414; color: #fff; }
+.app-header ion-toolbar { --background: #141414; --color: #fff; }
+.app-header strong { color: #e50914; font-size: 24px; letter-spacing: 1px; }
+
+.header-links ion-button { --color: #fff; }
+.header-links ion-button:hover { --color: #e50914; }
+
+/* 🔍 Search Icon */
+.icon-btn { font-size: 20px; }
+
+/* 🔎 Search Bar (toggles below header) */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #1f1f1f;
+  border-top: 1px solid #333;
+  animation: fadeInDown 0.3s ease;
+}
+.search-bar ion-searchbar {
+  flex: 1;
+  --background: #333;
+  --color: #fff;
+  --placeholder-color: #aaa;
+  --icon-color: #aaa;
+}
+
+/* ✨ Smooth appear animation */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.container { padding: 20px 16px; }
+
+.close-btn {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+.close-btn:hover { background: #e50914; }
+
+/* Para may espasyo sa taas ng content, pero scrollable pa rin */
+.page-content::part(scroll) {
+  padding-top: 16px; /* taasan kung gusto mo: 24px / 32px */
+}

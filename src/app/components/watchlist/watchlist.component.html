@@ -1,0 +1,18 @@
+<ion-content scrollY="true" class="ion-padding page-content">
+  <h2>Your Webflicks Watchlist</h2>
+
+  @if (watchlist().length === 0) {
+    <div>Your watchlist is empty.</div>
+  }
+
+  <div class="watchlist-grid">
+    @for (m of watchlist(); track m.id) {
+      <div class="watchlist-item">
+        <img [src]="m.posterUrl" alt="{{ m.title }}" />
+        <h4>{{ m.title }}</h4>
+        <p>{{ m.year }} • {{ m.genre }}</p>
+        <button class="button" (click)="remove(m.id)">Remove</button>
+      </div>
+    }
+  </div>
+</ion-content>
